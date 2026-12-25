@@ -15,3 +15,534 @@ const { businessId } = await response.json();
     const tenantUrl = new URL(`/${hostname}`, req.url);
     tenantUrl.search = url.search;
     return NextResponse.rewrite(tenantUrl);
+
+-----------------------------------
+[_tenant]/page.js
+
+console.log(tenantData)
+{
+    "businessId": "biz_barbini_001",
+    "businessData": {
+        "id": "biz_barbini_001",
+        "currentDomain": "barbiniautomotores.com.ar",
+        "devDomain": "barbini.localhost",
+        "isActive": true,
+        "plan": "estandar",
+        "name": "Barbini Automotores",
+        "description": "Encontrá autos nuevos y usados en Barbini Automotores. Conocé nuestro catálogo y recibí asesoramiento para elegir tu próximo vehículo.",
+        "type": "veh",
+        "provinceName": "Santa Fe",
+        "cityName": "San Cristóbal",
+        "landingConfig": {
+            "theme": {
+                "navbar": "bg-white border-slate-200 text-slate-800",
+                "button": "bg-blue-600 hover:bg-blue-700 text-white",
+                "footer": "bg-slate-100 text-slate-600",
+                "horizontalBar": "bg-blue-600 text-white",
+                "background": "bg-white"
+            },
+            "components": {
+                "componentHeroMain02": {
+                    "id": "componentHeroMain02",
+                    "type": "mainHeroSecundary",
+                    "name": "Hero Modelo 02",
+                    "isActive": true,
+                    "order": 100,
+                    "data": [
+                        {
+                            "firstLine": {
+                                "value": "Tu nueva aventura sobre ruedas 2",
+                                "showInputEdit": true,
+                                "textInputEdit": "Primera línea",
+                                "inputEditOrder": "a",
+                                "limitCharacters": 35
+                            },
+                            "secondLine": {
+                                "value": "Descubre nuestra colección exclusiva de vehículos 2",
+                                "showInputEdit": true,
+                                "textInputEdit": "Segunda línea",
+                                "inputEditOrder": "b",
+                                "limitCharacters": 50
+                            },
+                            "callToActionText": {
+                                "value": "Explora",
+                                "showInputEdit": true,
+                                "textInputEdit": "Texto de llamada a la acción",
+                                "inputEditOrder": "c",
+                                "limitCharacters": 10
+                            },
+                            "callToActionLink": {
+                                "value": "#vehicles",
+                                "showInputEdit": false,
+                                "textInputEdit": "Enlace de llamada a la acción",
+                                "inputEditOrder": "d"
+                            },
+                            "urlImage1": {
+                                "value": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+                                "showInputEdit": false,
+                                "textInputEdit": "Imagen Nro 1 de fondo Hero Main",
+                                "inputEditOrder": "e"
+                            },
+                            "urlImage2": {
+                                "value": "https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+                                "showInputEdit": false,
+                                "textInputEdit": "Imagen Nro 2 de fondo Hero Main",
+                                "inputEditOrder": "f"
+                            },
+                            "urlImage3": {
+                                "value": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+                                "showInputEdit": false,
+                                "textInputEdit": "Imagen Nro 3 de fondo Hero Main",
+                                "inputEditOrder": "g"
+                            },
+                            "urlImage4": {
+                                "value": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1283&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+                                "showInputEdit": false,
+                                "textInputEdit": "Imagen Nro 4 de fondo Hero Main",
+                                "inputEditOrder": "h"
+                            }
+                        }
+                    ]
+                },
+                "componentUsed01": {
+                    "id": "componentUsed01",
+                    "type": "vendeTuUsado",
+                    "name": "Vente tu Usado M.01",
+                    "isActive": true,
+                    "order": 300,
+                    "data": [
+                        {
+                            "tituloGeneral": {
+                                "value": "Recibimos tu vehículo usado",
+                                "showInputEdit": true,
+                                "textInputEdit": "Título general de la sección",
+                                "inputEditOrder": "a",
+                                "limitCharacters": 50
+                            }
+                        },
+                        {
+                            "titulo": {
+                                "value": "Rápido BDD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Título de la tarjeta 1",
+                                "inputEditOrder": "a",
+                                "limitCharacters": 50
+                            },
+                            "descripcion": {
+                                "value": "Amplia variedad de 0km disponibles",
+                                "showInputEdit": true,
+                                "textInputEdit": "Cotizá tu auto en menos de 5 minutos de forma online. BDD",
+                                "inputEditOrder": "b",
+                                "limitCharacters": 70
+                            },
+                            "urlImage": {
+                                "value": "https://images.unsplash.com/photo-1578182731845-259d92df3708?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                                "showInputEdit": false,
+                                "textInputEdit": "Imagen de la tarjeta 1",
+                                "inputEditOrder": "c"
+                            }
+                        },
+                        {
+                            "titulo": {
+                                "value": "Sencillo BDD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Título de la tarjeta 2",
+                                "inputEditOrder": "a",
+                                "limitCharacters": 50
+                            },
+                            "descripcion": {
+                                "value": "Tus datos están protegidos, vendé tu vehículo sin riesgos. BDD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Descripción corta de la tarjeta 2",
+                                "inputEditOrder": "b",
+                                "limitCharacters": 60
+                            },
+                            "urlImage": {
+                                "value": "https://images.unsplash.com/photo-1728885714581-ff2c95e4c1b9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                                "showInputEdit": false,
+                                "textInputEdit": "Imagen de la tarjeta 2",
+                                "inputEditOrder": "c"
+                            }
+                        },
+                        {
+                            "titulo": {
+                                "value": "Usalo como parte de pago BDD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Título de la tarjeta 3",
+                                "inputEditOrder": "a",
+                                "limitCharacters": 50
+                            },
+                            "descripcion": {
+                                "value": "Podés entregar tu usado para llevarte un próximo 0km o seleccionado. BDD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Descripción corta de la tarjeta 3",
+                                "inputEditOrder": "b",
+                                "limitCharacters": 60
+                            },
+                            "urlImage": {
+                                "value": "https://images.unsplash.com/photo-1671719367451-7bf05ae9549c?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                                "showInputEdit": false,
+                                "textInputEdit": "Imagen de la tarjeta 3",
+                                "inputEditOrder": "c"
+                            }
+                        },
+                        {
+                            "tituloBanner": {
+                                "value": "Acercate a nuestro local para una tasación en vivo BDD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Título del banner",
+                                "inputEditOrder": "a",
+                                "limitCharacters": 50
+                            }
+                        },
+                        {
+                            "tituloActionsCircle": {
+                                "value": "Vendé tu vehículo en 3 simples pasos BBDD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Título de círculos de acciones",
+                                "inputEditOrder": "a",
+                                "limitCharacters": 50
+                            }
+                        },
+                        {
+                            "titulo": {
+                                "value": "Cotizá tu auto BBD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Título del círculo 1",
+                                "inputEditOrder": "a",
+                                "limitCharacters": 50
+                            },
+                            "descripcion": {
+                                "value": "Completá el formulario inicial con los datos básicos de tu unidad. BDD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Descripción del círculo 1",
+                                "inputEditOrder": "b",
+                                "limitCharacters": 60
+                            },
+                            "urlImage": {
+                                "value": "https://images.unsplash.com/photo-1728885714581-ff2c95e4c1b9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                                "showInputEdit": false,
+                                "textInputEdit": "Imagen del círculo 1",
+                                "inputEditOrder": "c"
+                            }
+                        },
+                        {
+                            "titulo": {
+                                "value": "Dejanos tus datos BBD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Título del círculo 2",
+                                "inputEditOrder": "a",
+                                "limitCharacters": 50
+                            },
+                            "descripcion": {
+                                "value": "Agendá un turno coordinado con nuestros asesores mecánicos. BDD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Descripción del círculo 2",
+                                "inputEditOrder": "b",
+                                "limitCharacters": 60
+                            },
+                            "urlImage": {
+                                "value": "https://images.unsplash.com/photo-1728885714581-ff2c95e4c1b9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                                "showInputEdit": false,
+                                "textInputEdit": "Imagen del círculo 2",
+                                "inputEditOrder": "c"
+                            }
+                        },
+                        {
+                            "titulo": {
+                                "value": "Concretá la revisión BBD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Título del círculo 3",
+                                "inputEditOrder": "a",
+                                "limitCharacters": 50
+                            },
+                            "descripcion": {
+                                "value": "Nos contactamos con vos para formalizar la oferta y el pago final. BDD",
+                                "showInputEdit": true,
+                                "textInputEdit": "Descripción del círculo 3",
+                                "inputEditOrder": "b",
+                                "limitCharacters": 60
+                            },
+                            "urlImage": {
+                                "value": "https://images.unsplash.com/photo-1728885714581-ff2c95e4c1b9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                                "showInputEdit": false,
+                                "textInputEdit": "Imagen del círculo 3",
+                                "inputEditOrder": "c"
+                            }
+                        }
+                    ]
+                },
+            }
+        }
+    }
+}
+
+console.log(orderedComponents) >> se ordena de acuerdo a componentA.order de cada componente
+[
+    {
+        "id": "componentHeroMain02",
+        "type": "mainHeroSecundary",
+        "name": "Hero Modelo 02",
+        "isActive": true,
+        "order": 100,
+        "data": [
+            {
+                "firstLine": {
+                    "value": "Tu nueva aventura sobre ruedas 2",
+                    "showInputEdit": true,
+                    "textInputEdit": "Primera línea",
+                    "inputEditOrder": "a",
+                    "limitCharacters": 35
+                },
+                "secondLine": {
+                    "value": "Descubre nuestra colección exclusiva de vehículos 2",
+                    "showInputEdit": true,
+                    "textInputEdit": "Segunda línea",
+                    "inputEditOrder": "b",
+                    "limitCharacters": 50
+                },
+                "callToActionText": {
+                    "value": "Explora",
+                    "showInputEdit": true,
+                    "textInputEdit": "Texto de llamada a la acción",
+                    "inputEditOrder": "c",
+                    "limitCharacters": 10
+                },
+                "callToActionLink": {
+                    "value": "#vehicles",
+                    "showInputEdit": false,
+                    "textInputEdit": "Enlace de llamada a la acción",
+                    "inputEditOrder": "d"
+                },
+                "urlImage1": {
+                    "value": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+                    "showInputEdit": false,
+                    "textInputEdit": "Imagen Nro 1 de fondo Hero Main",
+                    "inputEditOrder": "e"
+                },
+                "urlImage2": {
+                    "value": "https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+                    "showInputEdit": false,
+                    "textInputEdit": "Imagen Nro 2 de fondo Hero Main",
+                    "inputEditOrder": "f"
+                },
+                "urlImage3": {
+                    "value": "https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+                    "showInputEdit": false,
+                    "textInputEdit": "Imagen Nro 3 de fondo Hero Main",
+                    "inputEditOrder": "g"
+                },
+                "urlImage4": {
+                    "value": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1283&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+                    "showInputEdit": false,
+                    "textInputEdit": "Imagen Nro 4 de fondo Hero Main",
+                    "inputEditOrder": "h"
+                }
+            }
+        ]
+    },
+    {
+        "id": "componentUsed01",
+        "type": "vendeTuUsado",
+        "name": "Vente tu Usado M.01",
+        "isActive": true,
+        "order": 300,
+        "data": [
+            {
+                "tituloGeneral": {
+                    "value": "Recibimos tu vehículo usado",
+                    "showInputEdit": true,
+                    "textInputEdit": "Título general de la sección",
+                    "inputEditOrder": "a",
+                    "limitCharacters": 50
+                }
+            },
+            {
+                "titulo": {
+                    "value": "Rápido BDD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Título de la tarjeta 1",
+                    "inputEditOrder": "a",
+                    "limitCharacters": 50
+                },
+                "descripcion": {
+                    "value": "Amplia variedad de 0km disponibles",
+                    "showInputEdit": true,
+                    "textInputEdit": "Cotizá tu auto en menos de 5 minutos de forma online. BDD",
+                    "inputEditOrder": "b",
+                    "limitCharacters": 70
+                },
+                "urlImage": {
+                    "value": "https://images.unsplash.com/photo-1578182731845-259d92df3708?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                    "showInputEdit": false,
+                    "textInputEdit": "Imagen de la tarjeta 1",
+                    "inputEditOrder": "c"
+                }
+            },
+            {
+                "titulo": {
+                    "value": "Sencillo BDD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Título de la tarjeta 2",
+                    "inputEditOrder": "a",
+                    "limitCharacters": 50
+                },
+                "descripcion": {
+                    "value": "Tus datos están protegidos, vendé tu vehículo sin riesgos. BDD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Descripción corta de la tarjeta 2",
+                    "inputEditOrder": "b",
+                    "limitCharacters": 60
+                },
+                "urlImage": {
+                    "value": "https://images.unsplash.com/photo-1728885714581-ff2c95e4c1b9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                    "showInputEdit": false,
+                    "textInputEdit": "Imagen de la tarjeta 2",
+                    "inputEditOrder": "c"
+                }
+            },
+            {
+                "titulo": {
+                    "value": "Usalo como parte de pago BDD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Título de la tarjeta 3",
+                    "inputEditOrder": "a",
+                    "limitCharacters": 50
+                },
+                "descripcion": {
+                    "value": "Podés entregar tu usado para llevarte un próximo 0km o seleccionado. BDD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Descripción corta de la tarjeta 3",
+                    "inputEditOrder": "b",
+                    "limitCharacters": 60
+                },
+                "urlImage": {
+                    "value": "https://images.unsplash.com/photo-1671719367451-7bf05ae9549c?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                    "showInputEdit": false,
+                    "textInputEdit": "Imagen de la tarjeta 3",
+                    "inputEditOrder": "c"
+                }
+            },
+            {
+                "tituloBanner": {
+                    "value": "Acercate a nuestro local para una tasación en vivo BDD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Título del banner",
+                    "inputEditOrder": "a",
+                    "limitCharacters": 50
+                }
+            },
+            {
+                "tituloActionsCircle": {
+                    "value": "Vendé tu vehículo en 3 simples pasos BBDD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Título de círculos de acciones",
+                    "inputEditOrder": "a",
+                    "limitCharacters": 50
+                }
+            },
+            {
+                "titulo": {
+                    "value": "Cotizá tu auto BBD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Título del círculo 1",
+                    "inputEditOrder": "a",
+                    "limitCharacters": 50
+                },
+                "descripcion": {
+                    "value": "Completá el formulario inicial con los datos básicos de tu unidad. BDD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Descripción del círculo 1",
+                    "inputEditOrder": "b",
+                    "limitCharacters": 60
+                },
+                "urlImage": {
+                    "value": "https://images.unsplash.com/photo-1728885714581-ff2c95e4c1b9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                    "showInputEdit": false,
+                    "textInputEdit": "Imagen del círculo 1",
+                    "inputEditOrder": "c"
+                }
+            },
+            {
+                "titulo": {
+                    "value": "Dejanos tus datos BBD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Título del círculo 2",
+                    "inputEditOrder": "a",
+                    "limitCharacters": 50
+                },
+                "descripcion": {
+                    "value": "Agendá un turno coordinado con nuestros asesores mecánicos. BDD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Descripción del círculo 2",
+                    "inputEditOrder": "b",
+                    "limitCharacters": 60
+                },
+                "urlImage": {
+                    "value": "https://images.unsplash.com/photo-1728885714581-ff2c95e4c1b9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                    "showInputEdit": false,
+                    "textInputEdit": "Imagen del círculo 2",
+                    "inputEditOrder": "c"
+                }
+            },
+            {
+                "titulo": {
+                    "value": "Concretá la revisión BBD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Título del círculo 3",
+                    "inputEditOrder": "a",
+                    "limitCharacters": 50
+                },
+                "descripcion": {
+                    "value": "Nos contactamos con vos para formalizar la oferta y el pago final. BDD",
+                    "showInputEdit": true,
+                    "textInputEdit": "Descripción del círculo 3",
+                    "inputEditOrder": "b",
+                    "limitCharacters": 60
+                },
+                "urlImage": {
+                    "value": "https://images.unsplash.com/photo-1728885714581-ff2c95e4c1b9?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+                    "showInputEdit": false,
+                    "textInputEdit": "Imagen del círculo 3",
+                    "inputEditOrder": "c"
+                }
+            }
+        ]
+    },
+]
+
+Dentro de lo que retorna o renderiza el componente, si pido un log devuelve esto
+console.log(onlyValuesData) >>> ESTO ES LO QUE SE ENVIA AL COMPONENTE como DATA, ordenado de esa forma en el array (elemento 0, 1, 2, ...)
+[
+    {
+        "titleSection": "Planes de Financiación a tu Medida BDD",
+        "subTitleSection": "Elegí la opción que mejor se adapte a tu bolsillo y llevate tu próximo vehículo sin vueltas.",
+        "titleFooter": "¿Querés que analicemos tu perfil crediticio? BDD",
+        "textFooter": "Comunicate con nuestros asesores comerciales para armar un plan de cuotas personalizado según tus ingresos actuales.BDD",
+        "textCTA": "Asesorame ahora BDD"
+    },
+    {
+        "cardTitle": "Créditos Prendarios BDD",
+        "cardText": "Financiá hasta el 50% o 60% del valor en cuotas fijas en pesos. Sin sorpresas, sabés exactamente cuánto pagás desde el primer día. BDD",
+        "cardMsg": "Consulta inmediata BDD"
+    },
+    {
+        "cardTitle": "Planes de Ahorro BDD",
+        "cardText": "Sumate a los planes de suscripción oficial en 84 o 120 cuotas. Accedé al vehículo por sorteo o licitación con cuotas variables integradas. BDD",
+        "cardMsg": "Consulta inmediata BDD"
+    },
+    {
+        "cardTitle": "Plan Llave por Llave BDD",
+        "cardText": "Tomamos tu auto o moto usada como parte de pago al valor de mercado. No te quedás a pie: entregás tu usado el mismo día que retiras el nuevo. BDD",
+        "cardMsg": "Consulta inmediata BDD"
+    }
+]
+
+PASOS PARA CREAR UN NUEVO COMPONENTE PARA VISUALIZAR EN LANDING
+1. Crear un nuevo componente en la carpeta components, por ejemplo: `componentNewFeature.js`.
+2. Definir la estructura del componente, incluyendo las props necesarias para recibir los datos.
+3. En page.js de [_tenant] hacer la importación dinámica (dynamic) y agregarlo a COMPONENTES_DISPONIBLES.
+4. Agregar los datos para cargar en la BDD, en el archivo scripts/data/dataSeedComponent.mjs-- Se debe crear también la estructura de datos en la key data 
+5. Manejar el nombre de cada sección dentro del archivo anterior respetando el nombre que se le dará al archivo componente:
+    const componentHeroMain01 = {
+        id: "componentHeroMain01",... (usar el nombre del archivo del componente)

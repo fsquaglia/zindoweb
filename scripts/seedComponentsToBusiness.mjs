@@ -1,5 +1,5 @@
 import { initializeApp, cert } from "firebase-admin/app";
-import { getFirestore, FieldValue } from "firebase-admin/firestore";
+import { getFirestore } from "firebase-admin/firestore";
 import dotenv from "dotenv";
 import { allowedComponents } from "./data/dataSeedComponent.mjs";
 
@@ -22,19 +22,42 @@ if (process.env.NEXT_PUBLIC_FIREBASE_EMULATORS === "emulators") {
 
 const db = getFirestore();
 
+const componentsAdd = {
+  componentCompanyIdentity01: allowedComponents.componentCompanyIdentity01,
+  // componentFeatures01: allowedComponents.componentFeatures01,
+  // agregás los que quieras
+};
+
 async function addComponentsToBusiness(collectionName, docId, components) {
-  if (!collectionName || !docId || !Array.isArray(components) || components.length === 0) {
-    throw new Error("collectionName, docId y components (array) son obligatorios.");
+  // informar el tipo de elemento que es components
+  console.log("Tipo de dato de components:", typeof components);
+  if (
+    !collectionName ||
+    !docId ||
+    !components ||
+    typeof components !== "object" ||
+    Array.isArray(components) ||
+    Object.keys(components).length === 0
+  ) {
+    throw new Error(
+      "collectionName, docId y components (objeto) son obligatorios.",
+    );
   }
 
-  console.log(`🌱 Agregando ${components.length} componente(s) a ${docId}...`);
+  console.log(
+    `🌱 Agregando ${Object.keys(components).length} componente(s) a ${docId}...`,
+  );
   try {
-    await db
-      .collection(collectionName)
-      .doc(docId)
-      .update({
-        "landingConfig.components": FieldValue.arrayUnion(...components),
-      });
+    const updateData = {};
+    for (const [key, value] of Object.entries(components)) {
+      updateData[`landingConfig.components.${key}`] = value;
+    }
+
+    await db.collection(collectionName).doc(docId).update(updateData);
+
+    // await db.collection(collectionName).doc(docId).update({
+    //   "landingConfig.components": components,
+    // });
     console.log(`✅ Componentes agregados correctamente a: ${docId}`);
   } catch (error) {
     console.error("❌ Error al agregar los componentes:", error);
@@ -42,8 +65,4 @@ async function addComponentsToBusiness(collectionName, docId, components) {
   }
 }
 
-addComponentsToBusiness(
-  "businesses",
-  "biz_centroMotos_004",
-  allowedComponents,
-);
+addComponentsToBusiness("businesses", "biz_centroMotos_004", componentsAdd);
